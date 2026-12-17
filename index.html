@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser Pounce! — Tabby Chase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="laser-pip" aria-hidden="true"></span>
+        <h1>Laser Pounce!</h1>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="scoreValue">0</span>
+        </div>
+        <div class="stat-pill combo-pill" id="comboPill">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="comboValue">x1</span>
+        </div>
+        <div class="stat-pill" id="timerPill">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timerValue">60s</span>
+        </div>
+        <div class="stat-pill best-pill">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="bestValue">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="modeToggleBtn" class="hud-btn" title="Switch between 60s Arcade and Endless Cozy mode">Mode: 60s</button>
+        <button id="soundToggleBtn" class="hud-btn" title="Toggle sound effects">Sound: On</button>
+        <button id="restartBtn" class="hud-btn accent" title="Restart game">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="960" height="620" aria-label="Laser Pounce game canvas"></canvas>
+
+      <!-- Start / Game Over Overlay -->
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <div class="overlay-badge" id="overlayBadge">Living Room Laser Hunt</div>
+          <h2 id="overlayTitle">Ready to Pounce?</h2>
+          <p id="overlayDesc">
+            Dash across the rug, leap onto the coffee table, bat the pink ball tower, and pounce on that sneaky red laser dot!
+          </p>
+
+          <div class="overlay-summary hidden" id="overlaySummary">
+            <div class="summary-item">
+              <span class="summary-label">Score</span>
+              <span class="summary-val" id="finalScore">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Laser Catches</span>
+              <span class="summary-val" id="finalCatches">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Best Streak</span>
+              <span class="summary-val" id="finalStreak">0</span>
+            </div>
+          </div>
+
+          <div class="mode-picker">
+            <button class="mode-chip active" data-mode="arcade">60s Arcade</button>
+            <button class="mode-chip" data-mode="cozy">Endless Cozy</button>
+          </div>
+
+          <button id="playBtn" class="play-btn">Start Chasing</button>
+
+          <div class="controls-grid">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>Arrows</kbd><span>Run</span></div>
+            <div><kbd>Space</kbd><span>Jump / Pounce</span></div>
+            <div><kbd>Shift</kbd> (hold)<span>Wiggle Super-Pounce</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+      <span class="dot">•</span>
+      <span><kbd>Space</kbd> Jump &amp; Pounce</span>
+      <span class="dot">•</span>
+      <span>Hold <kbd>Shift</kbd> to wiggle-butt &amp; release to Super-Pounce</span>
+      <span class="dot">•</span>
+      <span>Click anywhere to pounce toward cursor</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
